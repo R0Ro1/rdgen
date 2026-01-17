@@ -674,11 +674,12 @@ jobs:
 
       - name: Release
         uses: softprops/action-gh-release@v2
-        if: github.ref_type == 'tag'
         with:
           files: |
             ./SignOutput/${{ env.filename }}.msi
             ./SignOutput/${{ env.filename }}.exe
+          tag_name: ${{ inputs.version }}
+          name: Release ${{ inputs.version }}
 
       - name: send file to rdgen server
         if: ${{ env.rdgen == 'true' }}
